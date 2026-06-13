@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="text-muted">Overview of enterprise metrics and recent activities</p>
+    </div>
+</div>
+
+{% if current_user.role == 'admin' %}
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <h3>Total Employees</h3>
+            <div class="stat-value" id="stat-employees">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <div class="stat-info">
+            <h3>Total Products</h3>
+            <div class="stat-value" id="stat-products">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="stat-info">
+            <h3>Total Customers</h3>
+            <div class="stat-value" id="stat-customers">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+        <div class="stat-info">
+            <h3>Monthly Revenue</h3>
+            <div class="stat-value" id="stat-revenue">-</div>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="stat-info">
+            <h3>Sales Orders</h3>
+            <div class="stat-value" id="stat-sales">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-cart-shopping"></i></div>
+        <div class="stat-info">
+            <h3>Purchase Orders</h3>
+            <div class="stat-value" id="stat-purchases">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon" style="color: var(--accent-orange)"><i class="fas fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h3>Low Stock Alerts</h3>
+            <div class="stat-value" id="stat-low-stock">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon" style="color: var(--accent-orange)"><i class="fas fa-calendar-minus"></i></div>
+        <div class="stat-info">
+            <h3>Pending Leaves</h3>
+            <div class="stat-value" id="stat-leaves">-</div>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Quick Actions</h3>
+<div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+    <a href="{{ url_for('views.employees') }}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add Employee</a>
+    <a href="{{ url_for('views.audit_logs') }}" class="btn btn-secondary"><i class="fas fa-clipboard-list"></i> View Audit Logs</a>
+    <button class="btn btn-secondary" onclick="alert('Settings modal would open here.')"><i class="fas fa-gear"></i> System Settings</button>
+</div>
+
+{% elif current_user.role == 'manager' %}
+<!-- MANAGER DASHBOARD -->
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <div class="stat-info">
+            <h3>Total Products</h3>
+            <div class="stat-value" id="stat-products">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="stat-info">
+            <h3>Sales Orders</h3>
+            <div class="stat-value" id="stat-sales">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon" style="color: var(--accent-orange)"><i class="fas fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h3>Low Stock Alerts</h3>
+            <div class="stat-value" id="stat-low-stock">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon" style="color: var(--accent-orange)"><i class="fas fa-calendar-minus"></i></div>
+        <div class="stat-info">
+            <h3>Pending Leaves</h3>
+            <div class="stat-value" id="stat-leaves">-</div>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Manager Actions</h3>
+<div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+    <a href="{{ url_for('views.leaves') }}" class="btn btn-primary"><i class="fas fa-check-to-slot"></i> Approve Leaves</a>
+    <a href="{{ url_for('views.purchase_orders') }}" class="btn btn-secondary"><i class="fas fa-cart-arrow-down"></i> Approve POs</a>
+</div>
+
+{% elif current_user.role == 'employee' %}
+<!-- EMPLOYEE DASHBOARD -->
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <div class="stat-info">
+            <h3>Total Products</h3>
+            <div class="stat-value" id="stat-products">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon" style="color: var(--accent-orange)"><i class="fas fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h3>Low Stock Alerts</h3>
+            <div class="stat-value" id="stat-low-stock">-</div>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">My Actions</h3>
+<div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+    <a href="{{ url_for('views.leaves') }}" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Apply for Leave</a>
+    <a href="{{ url_for('views.expenses') }}" class="btn btn-secondary"><i class="fas fa-receipt"></i> Submit Expense</a>
+    <button class="btn btn-secondary" onclick="alert('Attendance logged!')"><i class="fas fa-clock"></i> Log Attendance</button>
+</div>
+
+{% elif current_user.role == 'viewer' %}
+<!-- VIEWER DASHBOARD -->
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <h3>Total Employees</h3>
+            <div class="stat-value" id="stat-employees">-</div>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <div class="stat-info">
+            <h3>Total Products</h3>
+            <div class="stat-value" id="stat-products">-</div>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Recent Activities</h3>
+<ul style="list-style: none; padding: 0;">
+    <li style="padding: 1rem; background: var(--bg-card); border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+        <i class="fas fa-circle-info" style="color: var(--text-muted); margin-right: 0.5rem;"></i> System update scheduled for tonight.
+    </li>
+    <li style="padding: 1rem; background: var(--bg-card); border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border-color);">
+        <i class="fas fa-circle-info" style="color: var(--text-muted); margin-right: 0.5rem;"></i> New product category added: "Electronics".
+    </li>
+</ul>
+{% endif %}
+
+{% endblock %}

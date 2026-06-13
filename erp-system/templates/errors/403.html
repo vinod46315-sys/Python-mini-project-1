@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}403 - Forbidden{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="text-align: center;">
+    <div style="max-width: 500px; margin: 0 auto;">
+        <h1 style="font-size: 6rem; background: var(--gradient-warning); -webkit-background-clip: text; color: transparent; margin-bottom: 1rem;">403</h1>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Access Forbidden</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">You do not have permission to access this resource.</p>
+        <a href="{{ url_for('views.home') }}" class="btn btn-primary"><i class="fas fa-home"></i> Go to Home</a>
+    </div>
+</div>
+{% endblock %}

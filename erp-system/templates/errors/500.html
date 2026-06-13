@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}500 - Server Error{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="text-align: center;">
+    <div style="max-width: 500px; margin: 0 auto;">
+        <h1 style="font-size: 6rem; background: var(--gradient-danger); -webkit-background-clip: text; color: transparent; margin-bottom: 1rem;">500</h1>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Internal Server Error</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Something went wrong on our end. Our team has been notified.</p>
+        <a href="{{ url_for('views.home') }}" class="btn btn-primary"><i class="fas fa-home"></i> Go to Home</a>
+    </div>
+</div>
+{% endblock %}

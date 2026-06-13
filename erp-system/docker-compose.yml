@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  erp-web:
+    build: .
+    container_name: erp-system
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-erp-iitd-secret-key-2026}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-erp-jwt-secret-2026}
+    volumes:
+      - erp-data:/app/instance
+      - erp-uploads:/app/static/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  erp-data:
+    driver: local
+  erp-uploads:
+    driver: local

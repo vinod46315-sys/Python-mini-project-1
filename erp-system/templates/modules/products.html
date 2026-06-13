@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Products</h1>
+        <p class="text-muted">Manage inventory, stock levels, and product catalog.</p>
+    </div>
+    <button class="btn btn-primary" onclick="ERP.products.openForm()"><i class="fas fa-plus"></i> Add Product</button>
+</div>
+
+<div class="filter-bar">
+    <input type="text" id="product-search" class="form-input search-input" placeholder="Search products..." onkeyup="ERP.utils.debounce(() => ERP.products.loadAll(), 300)()" style="max-width: 300px;">
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="products-tbody">
+                <!-- Populated via JS -->
+            </tbody>
+        </table>
+    </div>
+    <div id="product-pagination" class="pagination-container"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="product-modal">
+    <div class="modal-backdrop modal-close"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Add Product</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="product-form" onsubmit="ERP.products.saveForm(event)">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Category ID (Optional)</label>
+                    <input type="number" name="category_id" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Unit Price</label>
+                    <input type="number" step="0.01" name="unit_price" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Cost Price</label>
+                    <input type="number" step="0.01" name="cost_price" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Initial Stock Quantity</label>
+                    <input type="number" name="stock_quantity" class="form-input" required>
+                </div>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Orders{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Sales Orders</h1>
+        <p class="text-muted">Manage customer orders and track fulfillment.</p>
+    </div>
+    <button class="btn btn-primary" onclick="ERP.salesOrders.openForm()"><i class="fas fa-plus"></i> Create Order</button>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="sales-tbody">
+                <!-- Populated via JS -->
+            </tbody>
+        </table>
+    </div>
+    <div id="sales-pagination" class="pagination-container"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="sales-modal">
+    <div class="modal-backdrop modal-close"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Create Sales Order</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="sales-form" onsubmit="ERP.salesOrders.saveForm(event)">
+                <div class="form-group">
+                    <label>Customer ID</label>
+                    <input type="number" name="customer_id" class="form-input" required placeholder="1">
+                </div>
+                <div class="form-group">
+                    <label>Product ID</label>
+                    <input type="number" name="product_id" class="form-input" required placeholder="1">
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" class="form-input" required min="1" value="1">
+                </div>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button type="submit" class="btn btn-primary">Create Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
